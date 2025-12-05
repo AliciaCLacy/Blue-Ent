@@ -1,0 +1,102 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;\f1\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 \{\
+  "authorship": \{\
+    "author": "Alicia Camille Lacy",\
+    "seal": "Authored and sealed by Alicia Camille Lacy",\
+    "date": "2025-12-05T02:15:00Z"\
+  \},\
+  "blue_token": \{\
+    "name": "Blue Token",\
+    "symbol": "BLUE",\
+    "purpose": "Global Property Ownership Token (GPOT) integrating registered and unregistered land with tax overlays",\
+    "formula": "(R * (C + T + P + S)) + (U * \uc0\u928 )",\
+    "identifiers": \{\
+      "C": "Cadastral ID",\
+      "T": "Title Number",\
+      "P": "Parcel/APN",\
+      "S": "Survey Number",\
+      "\uc0\u928 ": "Propri\'e9t\'e9 ID for unregistered land"\
+    \},\
+    "weights": \{\
+      "registered": 0.30,\
+      "unregistered": 0.70\
+    \}\
+  \},\
+  "property_schema": \{\
+    "fields": \{\
+      "hashC": "Keccak256 hash of cadastral ID",\
+      "hashT": "Keccak256 hash of title number",\
+      "hashP": "Keccak256 hash of parcel/APN",\
+      "hashS": "Keccak256 hash of survey number",\
+      "hashPi": "Keccak256 hash of Propri\'e9t\'e9 ID",\
+      "owner": "Ethereum address of current owner",\
+      "ownership_years": \{\
+        "start": "Year ownership began",\
+        "end": "Year ownership ended or 0 if ongoing"\
+      \},\
+      "deed": \{\
+        "deedHash": "Hash of deed file",\
+        "proofsURI": "IPFS/Arweave URI for supporting documents",\
+        "recordingOffice": "Jurisdictional registry reference"\
+      \},\
+      "tax": \{\
+        "jurisdictionCode": "ISO country/subdivision code",\
+        "assessorKey": "Tax system primary key",\
+        "assessedValue": "Numeric value basis for taxation",\
+        "rateSchedule": "Millage or percentage",\
+        "currency": "Stablecoin (USDC/DAI)",\
+        "status": "Paid, delinquent, exempt, disputed"\
+      \}\
+    \}\
+  \},\
+  "calculation_pipeline": [\
+    "Ingest identifiers (C/T/P/S or \uc0\u928 )",\
+    "Hash identifiers with Keccak256",\
+    "Compute ownership tenure = EndYear - StartYear",\
+    "Anchor deed hash and proofsURI",\
+    "Normalize tax jurisdiction and assessor key",\
+    "Compute TaxDue = AssessedValue * Rate * (1 - Exemptions)",\
+    "Convert TaxDue to stablecoin amount",\
+    "Assemble GPOT payload",\
+    "Commit property record on-chain via registry contract"\
+  ],\
+  "contracts": \{\
+    "BlueToken.sol": \{\
+      "type": "ERC-20",\
+      "owner": "Alicia Camille Lacy",\
+      "events": ["Transfer", "Approval", "OwnershipTransferred", "AuthorshipDeclared"]\
+    \},\
+    "BluePropertyRegistry.sol": \{\
+      "struct": "Property",\
+      "fields": ["hashC", "hashT", "hashP", "hashS", "hashPi", "owner", "startYear", "endYear", "deedHash", "proofsURI", "jurisdictionCode", "assessorKey", "assessedValue", "taxDueAnnual", "taxCurrency", "delinquent"],\
+      "events": ["PropertyRegistered", "OwnershipUpdated", "TaxPosted", "TaxPaid"]\
+    \},\
+    "Governance.sol": \{\
+      "functions": ["castVote(proposal, weight)"],\
+      "events": ["VoteCast"]\
+    \}\
+  \},\
+  "workflow": \{\
+    "scripts": ["hash-proofs.sh", "register-property.sh"],\
+    "actions": [".github/workflows/token-registry.yml", ".github/workflows/authorship-check.yml"],\
+    "seals": "SEALS.md records SHA256 and Keccak256 hashes of authored files"\
+  \},\
+  "guardrails": \{\
+    "deployment": "No block deployed until ownership declared",\
+    "ownership": "First deployer address = author or purchaser",\
+    "lineage": "SEALS.md records authorship and transaction hashes"\
+  \}\
+\}\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f1\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+\
+}
